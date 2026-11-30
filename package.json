@@ -1,0 +1,36 @@
+{
+  "name": "vibemetrics",
+  "version": "0.2.0",
+  "private": true,
+  "description": "VibeMetrics — Where drivers connect, plan drives and share the journey. A community for people in India who love to drive.",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n api,web -c yellow,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "node --watch server/index.js",
+    "dev:web": "vite",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "reset-data": "node server/reset.js",
+    "clear-samples": "node server/clear-samples.js",
+    "site": "vite --config vite.site.config.js",
+    "site:build": "vite build --config vite.site.config.js",
+    "netlify:login": "npx --yes netlify-cli@25.6.2 login",
+    "netlify:link": "npx --yes netlify-cli@25.6.2 link --name vibemetricss",
+    "netlify:status": "npx --yes netlify-cli@25.6.2 status",
+    "deploy:preview": "npm run site:build && npx --yes netlify-cli@25.6.2 deploy --dir site/dist",
+    "deploy": "npm run site:build && npx --yes netlify-cli@25.6.2 deploy --dir site/dist --prod"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "vite": "^5.4.11"
+  }
+}

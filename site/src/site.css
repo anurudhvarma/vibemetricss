@@ -1,0 +1,98 @@
+/* Extra styles for the public static site (builds on client/src/styles.css). */
+
+.site-hero { display: block; padding: 26px 24px; }
+.site-hero h1 { font-size: clamp(1.6rem, 4.2vw, 2.3rem); line-height: 1.12; margin-bottom: 10px; }
+.site-hero p { max-width: 600px; }
+.join-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+.brand-dot { display: inline-grid; place-items: center; }
+.featured-tag { font-size: 0.72rem; font-weight: 700; color: var(--accent-2); }
+.post-card.is-featured { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+
+/* ---------- social icons & buttons ---------- */
+.brand-icon { flex: none; display: block; }
+.social-btn { gap: 8px; }
+.action.social { background: rgba(142, 31, 61, 0.32); color: #f6d3db; }
+.action.social:hover { background: rgba(142, 31, 61, 0.5); color: #fff; }
+.nav-socials { gap: 8px; }
+.embed-label { display: inline-flex; align-items: center; gap: 6px; }
+.footer-social { display: inline-flex; align-items: center; gap: 6px; }
+
+.social-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.social-list a {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius-sm);
+  background: var(--bg-2); border: 1px solid var(--line); transition: border-color 0.15s;
+}
+.social-list a:hover { border-color: rgba(168, 41, 77, 0.6); }
+.social-list a > span:nth-child(2) { display: grid; flex: 1; min-width: 0; line-height: 1.3; }
+.social-list b { font-size: 0.9rem; }
+.social-list small { color: var(--muted); font-size: 0.8rem; overflow: hidden; text-overflow: ellipsis; }
+.social-badge { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--grad); color: #fff; flex: none; }
+.social-cta { font-size: 0.78rem; font-weight: 600; color: var(--accent-2); white-space: nowrap; }
+
+/* ---------- embed frames (YouTube / Instagram / Spotify) ---------- */
+.embed-frame {
+  margin: 0 auto;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid rgba(168, 41, 77, 0.45);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(142, 31, 61, 0.16), rgba(142, 31, 61, 0.04));
+}
+.embed-frame figcaption {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 0 4px 8px;
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+}
+.embed-frame figcaption a { font-size: 0.78rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--accent-2); }
+.embed-frame figcaption a:hover { color: #fff; }
+.embed-frame .video, .embed-frame .spotify { border-radius: 10px; }
+.embed-frame .spotify { display: block; }
+.embed-youtube, .embed-spotify { max-width: 520px; }
+.post-full .embed-youtube, .post-full .embed-spotify { max-width: 600px; }
+.embed-instagram { max-width: 380px; }
+
+.ig-wrap { display: flex; justify-content: center; }
+.ig-wrap iframe { max-width: 100% !important; min-width: 0 !important; border-radius: 10px !important; }
+
+@media (max-width: 480px) {
+  .embed-frame { padding: 5px; border-radius: 13px; }
+  .post-card { padding: 14px; }
+}
+
+.side-topics .count { font-style: normal; font-weight: 500; font-size: 0.75rem; color: var(--muted); margin-left: 4px; }
+.join-card ul, .coming-card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 0.9rem; color: var(--text-2); }
+.coming-card { background: linear-gradient(120deg, rgba(142, 31, 61, 0.26), rgba(142, 31, 61, 0.05)), var(--surface); }
+
+.cta-inline { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
+.cta-inline p { margin: 2px 0 0; }
+.cta-inline .join-buttons { margin: 0; }
+
+.nav-auth:empty { display: none; }
+
+/* Netlify injects a promo badge frame on live sites. Our security policy blocks its script, which
+   leaves an invisible box over the bottom-right corner that swallows clicks — so hide it. */
+#nl-badge-frame { display: none !important; }
+
+.topic-culture { --c: #cf6f87; }
+.community-tag { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 6px; border-radius: 5px; background: rgba(230, 136, 158, 0.15); color: var(--accent-2); }
+.byline-author a:hover { text-decoration: underline; }
+.about-page h2 { margin-top: 32px; }
+.about-page .lead { margin-bottom: 14px; }
+.about-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.about-pillar { padding: 18px; }
+.about-pillar h3 { margin: 8px 0 6px; }
+.about-pillar p { margin: 0; font-size: 0.92rem; color: var(--text-2); }
+.about-icon { font-size: 1.5rem; }
+.about-cta { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 28px; }
+.about-cta p { margin: 2px 0 0; }
+.about-cta .join-buttons { margin: 0; }
+.submit-ways { margin: 18px 0 8px; }
+.submit-ways h2 { margin-top: 0; }
+.submit-ways .join-buttons { margin-top: 8px; }
+.post-body h3 { font-size: 1.2rem; margin: 1.4em 0 0.4em; color: var(--text); white-space: normal; }
+.sources { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.85rem; }
+.sources b { display: block; margin-bottom: 6px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; }
+.sources ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.sources a { color: var(--teal); overflow-wrap: anywhere; }
+.sources a:hover { text-decoration: underline; }

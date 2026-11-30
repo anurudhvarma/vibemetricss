@@ -1,0 +1,16 @@
+# Security headers for every page (read automatically by Netlify and Cloudflare Pages).
+# - Content-Security-Policy: the browser only loads code and media from the places listed here,
+#   so nobody can inject scripts into the site.
+# - frame-ancestors 'none' / X-Frame-Options: other sites can't embed VibeMetrics in a hidden frame
+#   (stops "clickjacking").
+# - HSTS: browsers always use the secure https:// version.
+# If you add a new kind of embed later (e.g. Apple Music), its domain must be added below.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.instagram.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://*.cdninstagram.com https://*.fbcdn.net; frame-src https://www.youtube-nocookie.com https://open.spotify.com https://www.instagram.com; connect-src 'self' https://www.instagram.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin

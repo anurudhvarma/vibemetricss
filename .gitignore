@@ -1,0 +1,11 @@
+node_modules/
+dist/
+data/
+*.log
+.env
+.env.*
+.netlify/
+
+# Personal files that must never be published (e.g. 2FA recovery codes)
+new 20.txt
+*recovery*codes*
