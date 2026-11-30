@@ -7,6 +7,7 @@ import Feed from './Feed.jsx';
 import PostView from './PostView.jsx';
 import About from './About.jsx';
 import Submit from './Submit.jsx';
+import Compare from './Compare.jsx';
 
 export default function App() {
   const { pathname } = useLocation();
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="/p/:id" element={<PostView />} />
           <Route path="/about" element={<About />} />
           <Route path="/submit" element={<Submit />} />
+          <Route path="/compare" element={<Compare />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
@@ -53,6 +55,7 @@ function Nav() {
         </button>
         <nav className={`nav-links ${open ? 'open' : ''}`}>
           <NavLink to="/" end>Feed</NavLink>
+          <NavLink to="/compare">Compare cars</NavLink>
           <NavLink to="/submit">Share your drive</NavLink>
           <NavLink to="/about">About</NavLink>
           <div className="nav-auth nav-socials">
@@ -75,6 +78,7 @@ function Footer() {
         <Brand />
         <div className="footer-links">
           <Link to="/">Feed</Link>
+          <Link to="/compare">Compare cars</Link>
           <Link to="/submit">Share your drive</Link>
           <Link to="/about">About</Link>
           {SOCIALS.map((s) => (
