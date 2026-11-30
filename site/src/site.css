@@ -174,3 +174,14 @@
 }
 .coming-card ul + p { margin-top: 12px; }
 .compare-page > p:last-child { margin-top: 18px; }
+
+/* Keep menu items on one line. On mid-size screens (small laptops, tablets in landscape)
+   there isn't room for everything, so show icon-only social buttons and drop the tagline. */
+.nav-links > a { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1180px) {
+  .nav-inner { gap: 14px; }
+  .brand-tagline { display: none; }
+  .nav-links > a { padding: 8px 11px; }
+  .nav-socials .social-btn { padding: 7px 9px; }
+  .nav-socials .social-btn span { display: none; }
+}
